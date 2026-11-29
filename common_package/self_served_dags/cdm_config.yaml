@@ -1,0 +1,11 @@
+dv_orders:
+  owner: 'Dev User'
+  start_date: 2026-02-01
+  schedule_interval: '0 3 * * *'
+  description: 'DV заказы'
+  tasks:
+    dv_orders_load:
+      sql_file: 'dv_orders_load.sql'
+      dataset: 'cdm'
+      table_name: 'orders'
+      column_lineage: true

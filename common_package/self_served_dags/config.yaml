@@ -1,0 +1,36 @@
+# стандартные self-served DAG
+sales_daily:
+  owner: 'Dev User'
+  start_date: 2026-01-01
+  schedule_interval: '0 4 * * *'
+  description: 'Продажи по дням'
+  tasks:
+    sales_prepare:
+      sql_file: 'sales_prepare.sql'
+      dataset: 'tmp'
+      table_name: 'sales_prepare'
+      column_lineage: true
+
+    sales_daily:
+      sql_file: 'sales_daily.sql'
+      dataset: 'rep'
+      table_name: 'sales_daily'
+      column_lineage: true
+      mode: APPEND
+      partition_by: report_date
+      partition_granularity: DAY
+      rewrite_partition: true
+      rewrite_predicate: |
+        report_date >= CURRENT_DATE - INTERVAL '3' DAY
+
+clients:
+  owner: 'Other Owner'
+  start_date: 2025-05-01
+  schedule_interval: '30 2 * * 1'
+  description: 'Клиенты'
+  tasks:
+    clients_base:
+      sql_file: 'clients_base.sql'
+      dataset: 'rep'
+      table_name: 'clients_base'
+      column_lineage: true

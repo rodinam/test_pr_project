@@ -34,3 +34,27 @@ clients:
       dataset: 'rep'
       table_name: 'clients_base'
       column_lineage: true
+
+orders_by_city:
+  owner: 'Dev User'
+  start_date: 2026-12-01
+  schedule_interval: '0 6 * * *'
+  description: 'Заказы по городам'
+  tasks:
+    orders_by_city:
+      sql_file: 'orders_by_city.sql'
+      dataset: 'rep'
+      table_name: 'orders_by_city'
+      column_lineage: true
+      mode: APPEND
+      partition_by: report_date
+      partition_granularity: DAY
+      rewrite_partition: true
+      rewrite_predicate: "report_date >= CURRENT_DATE - INTERVAL '2' DAY"
+      new_tests:
+        dup:
+          check_class_name: SqlDuplicatesCheck
+          test_table: 'lakehouse.rep.orders_by_city'
+          test_columns:
+            - 'report_date'
+            - 'city_id'

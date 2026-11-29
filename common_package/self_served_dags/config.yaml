@@ -23,14 +23,3 @@ sales_daily:
       rewrite_predicate: |
         report_date >= CURRENT_DATE - INTERVAL '3' DAY
 
-clients:
-  owner: 'Other Owner'
-  start_date: 2025-05-01
-  schedule_interval: '30 2 * * 1'
-  description: 'Клиенты'
-  tasks:
-    clients_base:
-      sql_file: 'clients_base.sql'
-      dataset: 'rep'
-      table_name: 'clients_base'
-      column_lineage: true

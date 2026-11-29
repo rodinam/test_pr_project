@@ -20,7 +20,8 @@ sales_daily:
       partition_by: report_date
       partition_granularity: DAY
       rewrite_partition: true
-      rewrite_predicate: "report_date >= CURRENT_DATE - INTERVAL '3' DAY"
+      rewrite_predicate: |
+        report_date >= CURRENT_DATE - INTERVAL '3' DAY
     sales_weekly:
       sql_file: 'sales_weekly.sql'
       dataset: 'rep'

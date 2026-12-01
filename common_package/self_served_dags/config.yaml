@@ -22,6 +22,18 @@ sales_daily:
       rewrite_partition: true
       rewrite_predicate: |
         report_date >= CURRENT_DATE - INTERVAL '3' DAY
+    sales_weekly:
+      sql_file: 'sales_weekly.sql'
+      dataset: 'rep'
+      table_name: 'sales_weekly'
+      column_lineage: true
+      mode: OVERWRITE
+      new_tests:
+        dup_week:
+          check_class_name: SqlDuplicatesCheck
+          test_table: 'lakehouse.rep.sales_weekly'
+          test_columns:
+            - 'week_start'
 
 clients:
   owner: 'Other Owner'
